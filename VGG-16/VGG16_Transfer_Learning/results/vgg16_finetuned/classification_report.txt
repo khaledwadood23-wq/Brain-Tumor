@@ -1,0 +1,23 @@
+VGG16 fine-tuning experiment
+Test images: 1584
+Correct: 1447
+Test accuracy: 91.35%
+Test loss: 0.4544
+
+              precision    recall  f1-score   support
+
+      Glioma     0.9385    0.7513    0.8345       386
+  Meningioma     0.8243    0.9196    0.8694       398
+    No Tumor     0.9390    1.0000    0.9685       400
+   Pituitary     0.9654    0.9775    0.9714       400
+
+    accuracy                         0.9135      1584
+   macro avg     0.9168    0.9121    0.9110      1584
+weighted avg     0.9167    0.9135    0.9117      1584
+
+Confusion matrix (rows true, columns predicted)
+            Glioma  Meningioma  No Tumor  Pituitary
+Glioma         290          70        19          7
+Meningioma      18         366         7          7
+No Tumor         0           0       400          0
+Pituitary        1           8         0        391

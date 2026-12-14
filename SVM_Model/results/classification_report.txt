@@ -1,0 +1,22 @@
+SVM (HOG + StandardScaler + RBF SVC) - TEST SET RESULTS
+=======================================================
+Source: saved outputs of notebooks/5_svm_training.ipynb (cells 13-15), copied verbatim.
+Model files: models/svm_model.pkl, models/scaler.pkl, models/label_encoder.pkl
+Test images: 1600 (full Kaggle Testing folder, no duplicate removal)
+
+Accuracy: 0.8925
+
+Classification report:
+              precision    recall  f1-score   support
+
+      glioma       0.97      0.67      0.79       400
+  meningioma       0.83      0.93      0.88       400
+     notumor       0.87      1.00      0.93       400
+   pituitary       0.94      0.97      0.96       400
+
+    accuracy                           0.89      1600
+   macro avg       0.90      0.89      0.89      1600
+weighted avg       0.90      0.89      0.89      1600
+
+
+Confusion matrix: see confusion_matrix.png (figure saved by the notebook).

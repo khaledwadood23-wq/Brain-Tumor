@@ -1,0 +1,35 @@
+BRAIN TUMOR CNN + DNN - TEST SET RESULTS
+========================================
+Test images: 1584
+Test loss: 0.4701
+Accuracy : 0.9369
+Precision (macro): 0.9401
+Recall    (macro): 0.9357
+F1-score  (macro): 0.9350
+
+Classification report:
+              precision    recall  f1-score   support
+
+      Glioma     0.9810    0.8031    0.8832       386
+  Meningioma     0.8998    0.9472    0.9229       398
+    No Tumor     0.9091    1.0000    0.9524       400
+   Pituitary     0.9707    0.9925    0.9815       400
+
+    accuracy                         0.9369      1584
+   macro avg     0.9401    0.9357    0.9350      1584
+weighted avg     0.9398    0.9369    0.9355      1584
+
+Confusion matrix (rows = true, columns = predicted):
+            Glioma  Meningioma  No Tumor  Pituitary
+Glioma         310          40        31          5
+Meningioma       5         377         9          7
+No Tumor         0           0       400          0
+Pituitary        1           2         0        397
+
+Summary
+- The model classified 93.69% of the 1584 unseen test images correctly.
+- It recognizes 'Pituitary' best (F1 = 0.981) and 'Glioma' worst (F1 = 0.883).
+- The most common error occurred when 40 'Glioma' images were predicted as 'Meningioma'.
+- Precision = when the model says a class, how often it is right.
+- Recall    = of all images of a class, how many the model found.
+- F1-score  = the balance between precision and recall.

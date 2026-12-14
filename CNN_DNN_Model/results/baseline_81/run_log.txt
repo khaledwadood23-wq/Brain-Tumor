@@ -1,0 +1,422 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797268133.645551    8068 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797268142.386093    8068 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+TensorFlow version: 2.22.0
+
+======================================================================
+SECTION 3: EXPLORATORY DATA ANALYSIS
+======================================================================
+
+3.1 Dataset structure:
+dataset/
+  Training/
+     glioma/  (1400 files)
+     meningioma/  (1400 files)
+     notumor/  (1400 files)
+     pituitary/  (1400 files)
+  Testing/
+     glioma/  (400 files)
+     meningioma/  (400 files)
+     notumor/  (400 files)
+     pituitary/  (400 files)
+
+3.2 Scanning all files (this takes about a minute)...
+Total files found: 7200
+      split   label        filename  width  height  channels extension
+0  Training  glioma     Tr-gl_1.jpg    512     512         1      .jpg
+1  Training  glioma    Tr-gl_10.jpg    512     512         1      .jpg
+2  Training  glioma   Tr-gl_100.jpg    512     512         1      .jpg
+3  Training  glioma  Tr-gl_1000.jpg    512     512         1      .jpg
+4  Training  glioma  Tr-gl_1001.jpg    512     512         1      .jpg
+
+3.3 Number of images per class:
+split       Training  Testing  Total
+label                               
+glioma          1400      400   1800
+meningioma      1400      400   1800
+notumor         1400      400   1800
+pituitary       1400      400   1800
+Total           5600     1600   7200
+Saved: results/eda/class_distribution.png
+Saved: results/eda/sample_images.png
+
+3.6 Image dimensions (pixels):
+        width  height
+count  7200.0  7200.0
+mean    453.3   456.9
+std     130.0   124.4
+min     150.0   167.0
+25%     442.0   449.0
+50%     512.0   512.0
+75%     512.0   512.0
+max    1375.0  1446.0
+Number of different image sizes: 447
+Most common sizes:
+512x512    5014
+225x225     338
+630x630      90
+201x251      57
+228x221      51
+Name: count, dtype: int64
+Saved: results/eda/image_dimensions.png
+
+3.7 File formats:
+extension
+.jpg    7200
+Name: count, dtype: int64
+
+Color channels (1 = grayscale, 3 = color, 4 = color + transparency):
+channels
+3    4130
+1    3067
+4       3
+Name: count, dtype: int64
+
+3.8 Class imbalance check:
+Training: largest/smallest class = 1.0 -> balanced
+Testing: largest/smallest class = 1.0 -> balanced
+
+3.9 Basic statistics per class (averages):
+            width  height  file_size_kb  mean_intensity
+label                                                  
+glioma      506.5   507.6          19.7            34.7
+meningioma  486.7   489.2          21.9            44.7
+notumor     308.2   319.5          19.6            61.5
+pituitary   511.7   511.4          29.9            49.4
+Saved: results/eda/pixel_intensity.png
+Saved: results/eda/eda_summary.txt
+
+======================================================================
+SECTION 4: DATA CLEANING
+======================================================================
+
+4.1 Checking for missing class folders / missing images...
+  OK: Training/glioma (1400 files)
+  OK: Training/meningioma (1400 files)
+  OK: Training/notumor (1400 files)
+  OK: Training/pituitary (1400 files)
+  OK: Testing/glioma (400 files)
+  OK: Testing/meningioma (400 files)
+  OK: Testing/notumor (400 files)
+  OK: Testing/pituitary (400 files)
+
+4.2 Files in folders that are not one of the 4 classes: 0
+    Files that are not images (wrong extension): 0
+
+4.3 Corrupted or unreadable images: 0
+
+4.4 Checking for duplicate images (identical files)...
+  a) Images found under more than one label (removed): 0
+  b) Training images that also appear in Testing (removed from Training): 0
+  c) Repeated copies inside the same split (removed): 187
+
+4.5 After cleaning:
+  Image widths range from 150 to 1375 pixels
+  Image heights range from 167 to 1446 pixels
+  Channels found: [1, 3, 4]
+  -> Sizes and channels differ, so in Section 5 every image is resized to 128x128 and converted to RGB (3 channels).
+
+Cleaning summary:
+                     Before cleaning  After cleaning  Removed
+split    label                                               
+Testing  glioma                  400             386       14
+         meningioma              400             398        2
+         notumor                 400             400        0
+         pituitary               400             400        0
+Training glioma                 1400            1400        0
+         meningioma             1400            1386       14
+         notumor                1400            1281      119
+         pituitary              1400            1362       38
+Total images: before = 7200 | after = 7013 | removed = 187
+Saved: results/cleaning_report.txt
+
+======================================================================
+SECTION 5: DATA PREPROCESSING
+======================================================================
+Training images  : 4343
+Validation images: 1086
+Testing images   : 1584 (kept aside until evaluation)
+Shared images train/val: 0 | train/test: 0 | val/test: 0
+
+Label encoding:
+   0 -> glioma
+   1 -> meningioma
+   2 -> notumor
+   3 -> pituitary
+
+Loading and preprocessing images (resize, RGB, normalize)...
+X_train shape: (4343, 128, 128, 3) | y_train shape: (4343,)
+X_val shape  : (1086, 128, 128, 3) | y_val shape  : (1086,)
+X_test shape : (1584, 128, 128, 3) | y_test shape : (1584,)
+Pixel value range after normalization: 0.0 to 1.0
+Saved: results/preprocessing_example.png
+
+======================================================================
+SECTION 6 + 7: DIMENSIONALITY REDUCTION AND CNN MODEL
+======================================================================
+Model: "BrainTumorCNN"
++--------------------------------------------------------------------------+
+| Layer (type)                    | Output Shape           |       Param # |
+|---------------------------------+------------------------+---------------|
+| conv2d (Conv2D)                 | (None, 126, 126, 32)   |           896 |
+|---------------------------------+------------------------+---------------|
+| max_pooling2d (MaxPooling2D)    | (None, 63, 63, 32)     |             0 |
+|---------------------------------+------------------------+---------------|
+| conv2d_1 (Conv2D)               | (None, 61, 61, 64)     |        18,496 |
+|---------------------------------+------------------------+---------------|
+| max_pooling2d_1 (MaxPooling2D)  | (None, 30, 30, 64)     |             0 |
+|---------------------------------+------------------------+---------------|
+| last_conv (Conv2D)              | (None, 28, 28, 128)    |        73,856 |
+|---------------------------------+------------------------+---------------|
+| global_average_pooling2d        | (None, 128)            |             0 |
+| (GlobalAveragePooling2D)        |                        |               |
+|---------------------------------+------------------------+---------------|
+| dense (Dense)                   | (None, 128)            |        16,512 |
+|---------------------------------+------------------------+---------------|
+| dropout (Dropout)               | (None, 128)            |             0 |
+|---------------------------------+------------------------+---------------|
+| dense_1 (Dense)                 | (None, 4)              |           516 |
++--------------------------------------------------------------------------+
+ Total params: 110,276 (430.77 KB)
+ Trainable params: 110,276 (430.77 KB)
+ Non-trainable params: 0 (0.00 B)
+Saved: results/model_summary.txt
+
+Dimensionality reduction with GlobalAveragePooling2D:
+  Last Conv2D output         : 28 x 28 x 128
+  Features with Flatten      : 100,352
+  Features with GAP          : 128
+  Dense(128) weights, Flatten: 12,845,184
+  Dense(128) weights, GAP    : 16,512
+  -> GAP uses 778 times fewer weights in this layer
+  Total model parameters     : 110,276
+
+======================================================================
+SECTION 8: MODEL TRAINING
+======================================================================
+Epoch 1/100
+
+Epoch 1: val_loss improved from None to 0.86818, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 1: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 36s - 263ms/step - accuracy: 0.4879 - loss: 1.1176 - val_accuracy: 0.6519 - val_loss: 0.8682
+Epoch 2/100
+
+Epoch 2: val_loss improved from 0.86818 to 0.74629, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 2: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 35s - 260ms/step - accuracy: 0.6417 - loss: 0.8849 - val_accuracy: 0.7274 - val_loss: 0.7463
+Epoch 3/100
+
+Epoch 3: val_loss improved from 0.74629 to 0.65476, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 3: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 32s - 233ms/step - accuracy: 0.6793 - loss: 0.7996 - val_accuracy: 0.7569 - val_loss: 0.6548
+Epoch 4/100
+
+Epoch 4: val_loss improved from 0.65476 to 0.59321, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 4: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 25s - 182ms/step - accuracy: 0.7115 - loss: 0.7261 - val_accuracy: 0.7716 - val_loss: 0.5932
+Epoch 5/100
+
+Epoch 5: val_loss improved from 0.59321 to 0.54934, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 5: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 25s - 183ms/step - accuracy: 0.7341 - loss: 0.6763 - val_accuracy: 0.7910 - val_loss: 0.5493
+Epoch 6/100
+
+Epoch 6: val_loss improved from 0.54934 to 0.52636, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 6: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 24s - 174ms/step - accuracy: 0.7467 - loss: 0.6343 - val_accuracy: 0.8011 - val_loss: 0.5264
+Epoch 7/100
+
+Epoch 7: val_loss improved from 0.52636 to 0.51984, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 7: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 39s - 289ms/step - accuracy: 0.7592 - loss: 0.6150 - val_accuracy: 0.7993 - val_loss: 0.5198
+Epoch 8/100
+
+Epoch 8: val_loss improved from 0.51984 to 0.50100, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 8: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 24s - 173ms/step - accuracy: 0.7704 - loss: 0.5849 - val_accuracy: 0.8011 - val_loss: 0.5010
+Epoch 9/100
+
+Epoch 9: val_loss improved from 0.50100 to 0.48820, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 9: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 22s - 161ms/step - accuracy: 0.7720 - loss: 0.5694 - val_accuracy: 0.8122 - val_loss: 0.4882
+Epoch 10/100
+
+Epoch 10: val_loss improved from 0.48820 to 0.48171, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 10: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 21s - 156ms/step - accuracy: 0.7785 - loss: 0.5525 - val_accuracy: 0.8112 - val_loss: 0.4817
+Epoch 11/100
+
+Epoch 11: val_loss did not improve from 0.48171
+136/136 - 23s - 166ms/step - accuracy: 0.7833 - loss: 0.5491 - val_accuracy: 0.7864 - val_loss: 0.5162
+Epoch 12/100
+
+Epoch 12: val_loss improved from 0.48171 to 0.45838, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 12: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 28s - 209ms/step - accuracy: 0.7854 - loss: 0.5329 - val_accuracy: 0.8278 - val_loss: 0.4584
+Epoch 13/100
+
+Epoch 13: val_loss improved from 0.45838 to 0.45036, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 13: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 22s - 165ms/step - accuracy: 0.7976 - loss: 0.5108 - val_accuracy: 0.8306 - val_loss: 0.4504
+Epoch 14/100
+
+Epoch 14: val_loss did not improve from 0.45036
+136/136 - 21s - 153ms/step - accuracy: 0.8031 - loss: 0.5045 - val_accuracy: 0.8241 - val_loss: 0.4514
+Epoch 15/100
+
+Epoch 15: val_loss improved from 0.45036 to 0.44025, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 15: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 21s - 157ms/step - accuracy: 0.8008 - loss: 0.5014 - val_accuracy: 0.8352 - val_loss: 0.4402
+Epoch 16/100
+
+Epoch 16: val_loss improved from 0.44025 to 0.43187, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 16: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 168ms/step - accuracy: 0.8052 - loss: 0.4799 - val_accuracy: 0.8416 - val_loss: 0.4319
+Epoch 17/100
+
+Epoch 17: val_loss improved from 0.43187 to 0.42827, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 17: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 26s - 193ms/step - accuracy: 0.8077 - loss: 0.4827 - val_accuracy: 0.8499 - val_loss: 0.4283
+Epoch 18/100
+
+Epoch 18: val_loss improved from 0.42827 to 0.42252, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 18: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 24s - 178ms/step - accuracy: 0.8160 - loss: 0.4691 - val_accuracy: 0.8499 - val_loss: 0.4225
+Epoch 19/100
+
+Epoch 19: val_loss improved from 0.42252 to 0.41476, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 19: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 26s - 189ms/step - accuracy: 0.8121 - loss: 0.4687 - val_accuracy: 0.8462 - val_loss: 0.4148
+Epoch 20/100
+
+Epoch 20: val_loss improved from 0.41476 to 0.40645, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 20: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 26s - 189ms/step - accuracy: 0.8204 - loss: 0.4464 - val_accuracy: 0.8554 - val_loss: 0.4065
+Epoch 21/100
+
+Epoch 21: val_loss improved from 0.40645 to 0.39841, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 21: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 24s - 174ms/step - accuracy: 0.8248 - loss: 0.4421 - val_accuracy: 0.8527 - val_loss: 0.3984
+Epoch 22/100
+
+Epoch 22: val_loss improved from 0.39841 to 0.38922, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 22: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 22s - 162ms/step - accuracy: 0.8289 - loss: 0.4376 - val_accuracy: 0.8582 - val_loss: 0.3892
+Epoch 23/100
+
+Epoch 23: val_loss did not improve from 0.38922
+136/136 - 23s - 169ms/step - accuracy: 0.8317 - loss: 0.4191 - val_accuracy: 0.8527 - val_loss: 0.3973
+Epoch 24/100
+
+Epoch 24: val_loss improved from 0.38922 to 0.37048, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 24: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 168ms/step - accuracy: 0.8377 - loss: 0.4111 - val_accuracy: 0.8683 - val_loss: 0.3705
+Epoch 25/100
+
+Epoch 25: val_loss did not improve from 0.37048
+136/136 - 22s - 161ms/step - accuracy: 0.8471 - loss: 0.4009 - val_accuracy: 0.8536 - val_loss: 0.3942
+Epoch 26/100
+
+Epoch 26: val_loss improved from 0.37048 to 0.35189, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 26: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 24s - 174ms/step - accuracy: 0.8446 - loss: 0.3950 - val_accuracy: 0.8720 - val_loss: 0.3519
+Epoch 27/100
+
+Epoch 27: val_loss did not improve from 0.35189
+136/136 - 22s - 163ms/step - accuracy: 0.8496 - loss: 0.3803 - val_accuracy: 0.8637 - val_loss: 0.3694
+Epoch 28/100
+
+Epoch 28: val_loss improved from 0.35189 to 0.33955, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 28: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 166ms/step - accuracy: 0.8526 - loss: 0.3736 - val_accuracy: 0.8785 - val_loss: 0.3395
+Epoch 29/100
+
+Epoch 29: val_loss did not improve from 0.33955
+136/136 - 21s - 155ms/step - accuracy: 0.8584 - loss: 0.3565 - val_accuracy: 0.8738 - val_loss: 0.3475
+Epoch 30/100
+
+Epoch 30: val_loss did not improve from 0.33955
+136/136 - 23s - 167ms/step - accuracy: 0.8618 - loss: 0.3631 - val_accuracy: 0.8610 - val_loss: 0.3718
+Epoch 31/100
+
+Epoch 31: val_loss improved from 0.33955 to 0.32701, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 31: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 172ms/step - accuracy: 0.8635 - loss: 0.3441 - val_accuracy: 0.8840 - val_loss: 0.3270
+Epoch 32/100
+
+Epoch 32: val_loss did not improve from 0.32701
+136/136 - 24s - 179ms/step - accuracy: 0.8715 - loss: 0.3381 - val_accuracy: 0.8803 - val_loss: 0.3399
+Epoch 33/100
+
+Epoch 33: val_loss did not improve from 0.32701
+136/136 - 30s - 224ms/step - accuracy: 0.8699 - loss: 0.3309 - val_accuracy: 0.8785 - val_loss: 0.3421
+Epoch 34/100
+
+Epoch 34: val_loss improved from 0.32701 to 0.32446, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 34: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 28s - 206ms/step - accuracy: 0.8697 - loss: 0.3263 - val_accuracy: 0.8849 - val_loss: 0.3245
+Epoch 35/100
+
+Epoch 35: val_loss did not improve from 0.32446
+136/136 - 28s - 206ms/step - accuracy: 0.8747 - loss: 0.3187 - val_accuracy: 0.8785 - val_loss: 0.3388
+Epoch 36/100
+
+Epoch 36: val_loss did not improve from 0.32446
+136/136 - 23s - 171ms/step - accuracy: 0.8830 - loss: 0.3094 - val_accuracy: 0.8766 - val_loss: 0.3276
+Epoch 37/100
+
+Epoch 37: val_loss did not improve from 0.32446
+136/136 - 26s - 191ms/step - accuracy: 0.8768 - loss: 0.3191 - val_accuracy: 0.8766 - val_loss: 0.3257
+Epoch 38/100
+
+Epoch 38: val_loss did not improve from 0.32446
+136/136 - 25s - 184ms/step - accuracy: 0.8810 - loss: 0.3041 - val_accuracy: 0.8766 - val_loss: 0.3362
+Epoch 39/100
+
+Epoch 39: val_loss improved from 0.32446 to 0.30545, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 39: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 25s - 185ms/step - accuracy: 0.8851 - loss: 0.2937 - val_accuracy: 0.8904 - val_loss: 0.3055
+Epoch 40/100
+
+Epoch 40: val_loss improved from 0.30545 to 0.28796, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 40: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 169ms/step - accuracy: 0.8927 - loss: 0.2803 - val_accuracy: 0.9006 - val_loss: 0.2880
+Epoch 41/100
+
+Epoch 41: val_loss improved from 0.28796 to 0.27513, saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+
+Epoch 41: finished saving model to C:\Users\Khaled Wadood\OneDrive\Desktop\NN Projecgt\Brain_Tumor_Project\results\best_model.keras
+136/136 - 23s - 166ms/step - accuracy: 0.8932 - loss: 0.2765 - val_accuracy: 0.8996 - val_loss: 0.2751
+Epoch 42/100
+
+Epoch 42: val_loss did not improve from 0.27513
+136/136 - 23s - 170ms/step - accuracy: 0.8952 - loss: 0.2712 - val_accuracy: 0.8748 - val_loss: 0.3400
+Epoch 43/100

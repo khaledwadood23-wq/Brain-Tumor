@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#0B7A75"
+backgroundColor = "#F6F9FC"
+secondaryBackgroundColor = "#E8F1F5"
+textColor = "#0F2A3D"
+font = "sans serif"
+
+[server]
+# Uploaded MRI images are kept in memory only; this caps their size.
+maxUploadSize = 10
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

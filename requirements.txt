@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+opencv-python
+scikit-learn
+tensorflow
+ipykernel
+# Used by the SVM notebooks
+scikit-image
+joblib
+pillow

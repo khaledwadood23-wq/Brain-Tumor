@@ -1,0 +1,39 @@
+Images per class
+split       Training  Testing  Total
+label                               
+glioma          1400      400   1800
+meningioma      1400      400   1800
+notumor         1400      400   1800
+pituitary       1400      400   1800
+Total           5600     1600   7200
+
+Image dimensions
+        width  height
+count  7200.0  7200.0
+mean    453.3   456.9
+std     130.0   124.4
+min     150.0   167.0
+25%     442.0   449.0
+50%     512.0   512.0
+75%     512.0   512.0
+max    1375.0  1446.0
+
+Number of different image sizes: 447
+
+File formats
+extension
+.jpg    7200
+
+Color channels
+channels
+3    4130
+1    3067
+4       3
+
+Averages per class
+            width  height  file_size_kb  mean_intensity
+label                                                  
+glioma      506.5   507.6          19.7            34.7
+meningioma  486.7   489.2          21.9            44.7
+notumor     308.2   319.5          19.6            61.5
+pituitary   511.7   511.4          29.9            49.4

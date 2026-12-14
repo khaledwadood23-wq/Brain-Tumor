@@ -1,0 +1,23 @@
+VGG16 transfer learning
+Test images: 1584
+Correct: 1429
+Test accuracy: 90.21%
+Test loss: 0.4458
+
+              precision    recall  f1-score   support
+
+      Glioma     0.9276    0.7306    0.8174       386
+  Meningioma     0.8169    0.8970    0.8551       398
+    No Tumor     0.9281    1.0000    0.9627       400
+   Pituitary     0.9466    0.9750    0.9606       400
+
+    accuracy                         0.9021      1584
+   macro avg     0.9048    0.9006    0.8989      1584
+weighted avg     0.9047    0.9021    0.8997      1584
+
+Confusion matrix (rows true, columns predicted)
+            Glioma  Meningioma  No Tumor  Pituitary
+Glioma         282          71        22         11
+Meningioma      21         357         9         11
+No Tumor         0           0       400          0
+Pituitary        1           9         0        390

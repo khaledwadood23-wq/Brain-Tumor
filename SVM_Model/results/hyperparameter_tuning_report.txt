@@ -1,0 +1,23 @@
+SVM HYPERPARAMETER TUNING - TEST SET RESULTS (model NOT saved)
+==============================================================
+Source: saved outputs of notebooks/6_hyperparameter_tuning.ipynb (cells 14, 15, 18, 19), copied verbatim.
+
+Best Parameters:
+{'C': 0.1, 'gamma': 'scale', 'kernel': 'linear'}
+Best CV F1 Score: nan
+
+Test Accuracy: 0.8881
+Test f1: 0.8852
+
+Classification report:
+              precision    recall  f1-score   support
+
+      glioma       0.92      0.71      0.80       400
+  meningioma       0.82      0.89      0.85       400
+     notumor       0.88      1.00      0.93       400
+   pituitary       0.95      0.95      0.95       400
+
+    accuracy                           0.89      1600
+   macro avg       0.89      0.89      0.89      1600
+weighted avg       0.89      0.89      0.89      1600
+

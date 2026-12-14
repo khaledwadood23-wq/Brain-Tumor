@@ -1,0 +1,6 @@
+label,Images,Frozen VGG16,Selected VGG16,Change
+glioma,386,282,290,8
+meningioma,398,357,366,9
+notumor,400,400,400,0
+pituitary,400,390,391,1
+Total,1584,1429,1447,18

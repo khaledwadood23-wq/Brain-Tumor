@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Dataset: not part of the repository. Download it from Kaggle into data/raw/
+# (see README.md). The app only needs the 4 sample images in app/assets/samples/.
+data/raw/
+data/*.npz
+
+# Regenerable SVM feature matrices (X_train.npy is 173 MB). Recreate them with
+# SVM_Model/notebooks/4_feature_engineering.ipynb. The app does not need them.
+SVM_Model/features/*.npy
+
+# NOTE: SVM_Model/models/svm_model.pkl (235 MB) IS needed by the app.
+# It is stored with Git LFS (see .gitattributes), not ignored.

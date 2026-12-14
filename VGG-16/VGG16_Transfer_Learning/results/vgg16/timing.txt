@@ -1,0 +1,2 @@
+Feature extraction (s): 169.9
+Classifier training (s): 27.5

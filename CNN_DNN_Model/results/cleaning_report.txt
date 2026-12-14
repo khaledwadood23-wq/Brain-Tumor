@@ -1,0 +1,219 @@
+DATA CLEANING REPORT
+====================
+
+Folder check:
+OK: Training/glioma (1400 files)
+OK: Training/meningioma (1400 files)
+OK: Training/notumor (1400 files)
+OK: Training/pituitary (1400 files)
+OK: Testing/glioma (400 files)
+OK: Testing/meningioma (400 files)
+OK: Testing/notumor (400 files)
+OK: Testing/pituitary (400 files)
+
+Invalid labels: 0
+Invalid formats: 0
+Corrupted images: 0
+Duplicates with conflicting labels: 0
+Training images duplicated in Testing (leakage): 0
+Duplicates inside the same split: 187
+
+                     Before cleaning  After cleaning  Removed
+split    label                                               
+Testing  glioma                  400             386       14
+         meningioma              400             398        2
+         notumor                 400             400        0
+         pituitary               400             400        0
+Training glioma                 1400            1400        0
+         meningioma             1400            1386       14
+         notumor                1400            1281      119
+         pituitary              1400            1362       38
+
+Removed files:
+  [duplicate] Training/meningioma/Tr-me_1242.jpg
+  [duplicate] Training/meningioma/Tr-me_1274.jpg
+  [duplicate] Training/meningioma/Tr-me_1295.jpg
+  [duplicate] Training/meningioma/Tr-me_219.jpg
+  [duplicate] Training/meningioma/Tr-me_245.jpg
+  [duplicate] Training/meningioma/Tr-me_268.jpg
+  [duplicate] Training/meningioma/Tr-me_532.jpg
+  [duplicate] Training/meningioma/Tr-me_534.jpg
+  [duplicate] Training/meningioma/Tr-me_561.jpg
+  [duplicate] Training/meningioma/Tr-me_726.jpg
+  [duplicate] Training/meningioma/Tr-me_824.jpg
+  [duplicate] Training/meningioma/Tr-me_836.jpg
+  [duplicate] Training/meningioma/Tr-me_86.jpg
+  [duplicate] Training/meningioma/Tr-me_889.jpg
+  [duplicate] Training/notumor/Tr-no_105.jpg
+  [duplicate] Training/notumor/Tr-no_1134.jpg
+  [duplicate] Training/notumor/Tr-no_1158.jpg
+  [duplicate] Training/notumor/Tr-no_1178.jpg
+  [duplicate] Training/notumor/Tr-no_1183.jpg
+  [duplicate] Training/notumor/Tr-no_1188.jpg
+  [duplicate] Training/notumor/Tr-no_121.jpg
+  [duplicate] Training/notumor/Tr-no_1234.jpg
+  [duplicate] Training/notumor/Tr-no_1235.jpg
+  [duplicate] Training/notumor/Tr-no_1265.jpg
+  [duplicate] Training/notumor/Tr-no_129.jpg
+  [duplicate] Training/notumor/Tr-no_1320.jpg
+  [duplicate] Training/notumor/Tr-no_133.jpg
+  [duplicate] Training/notumor/Tr-no_1339.jpg
+  [duplicate] Training/notumor/Tr-no_1360.jpg
+  [duplicate] Training/notumor/Tr-no_1380.jpg
+  [duplicate] Training/notumor/Tr-no_1383.jpg
+  [duplicate] Training/notumor/Tr-no_1385.jpg
+  [duplicate] Training/notumor/Tr-no_1392.jpg
+  [duplicate] Training/notumor/Tr-no_1400.jpg
+  [duplicate] Training/notumor/Tr-no_154.jpg
+  [duplicate] Training/notumor/Tr-no_156.jpg
+  [duplicate] Training/notumor/Tr-no_165.jpg
+  [duplicate] Training/notumor/Tr-no_17.jpg
+  [duplicate] Training/notumor/Tr-no_217.jpg
+  [duplicate] Training/notumor/Tr-no_219.jpg
+  [duplicate] Training/notumor/Tr-no_230.jpg
+  [duplicate] Training/notumor/Tr-no_232.jpg
+  [duplicate] Training/notumor/Tr-no_235.jpg
+  [duplicate] Training/notumor/Tr-no_255.jpg
+  [duplicate] Training/notumor/Tr-no_273.jpg
+  [duplicate] Training/notumor/Tr-no_281.jpg
+  [duplicate] Training/notumor/Tr-no_29.jpg
+  [duplicate] Training/notumor/Tr-no_308.jpg
+  [duplicate] Training/notumor/Tr-no_330.jpg
+  [duplicate] Training/notumor/Tr-no_341.jpg
+  [duplicate] Training/notumor/Tr-no_371.jpg
+  [duplicate] Training/notumor/Tr-no_380.jpg
+  [duplicate] Training/notumor/Tr-no_387.jpg
+  [duplicate] Training/notumor/Tr-no_400.jpg
+  [duplicate] Training/notumor/Tr-no_410.jpg
+  [duplicate] Training/notumor/Tr-no_411.jpg
+  [duplicate] Training/notumor/Tr-no_412.jpg
+  [duplicate] Training/notumor/Tr-no_420.jpg
+  [duplicate] Training/notumor/Tr-no_430.jpg
+  [duplicate] Training/notumor/Tr-no_44.jpg
+  [duplicate] Training/notumor/Tr-no_448.jpg
+  [duplicate] Training/notumor/Tr-no_454.jpg
+  [duplicate] Training/notumor/Tr-no_463.jpg
+  [duplicate] Training/notumor/Tr-no_472.jpg
+  [duplicate] Training/notumor/Tr-no_475.jpg
+  [duplicate] Training/notumor/Tr-no_48.jpg
+  [duplicate] Training/notumor/Tr-no_490.jpg
+  [duplicate] Training/notumor/Tr-no_492.jpg
+  [duplicate] Training/notumor/Tr-no_494.jpg
+  [duplicate] Training/notumor/Tr-no_5.jpg
+  [duplicate] Training/notumor/Tr-no_503.jpg
+  [duplicate] Training/notumor/Tr-no_516.jpg
+  [duplicate] Training/notumor/Tr-no_550.jpg
+  [duplicate] Training/notumor/Tr-no_564.jpg
+  [duplicate] Training/notumor/Tr-no_565.jpg
+  [duplicate] Training/notumor/Tr-no_569.jpg
+  [duplicate] Training/notumor/Tr-no_581.jpg
+  [duplicate] Training/notumor/Tr-no_582.jpg
+  [duplicate] Training/notumor/Tr-no_60.jpg
+  [duplicate] Training/notumor/Tr-no_600.jpg
+  [duplicate] Training/notumor/Tr-no_617.jpg
+  [duplicate] Training/notumor/Tr-no_62.jpg
+  [duplicate] Training/notumor/Tr-no_63.jpg
+  [duplicate] Training/notumor/Tr-no_636.jpg
+  [duplicate] Training/notumor/Tr-no_642.jpg
+  [duplicate] Training/notumor/Tr-no_660.jpg
+  [duplicate] Training/notumor/Tr-no_664.jpg
+  [duplicate] Training/notumor/Tr-no_69.jpg
+  [duplicate] Training/notumor/Tr-no_692.jpg
+  [duplicate] Training/notumor/Tr-no_693.jpg
+  [duplicate] Training/notumor/Tr-no_699.jpg
+  [duplicate] Training/notumor/Tr-no_720.jpg
+  [duplicate] Training/notumor/Tr-no_725.jpg
+  [duplicate] Training/notumor/Tr-no_73.jpg
+  [duplicate] Training/notumor/Tr-no_734.jpg
+  [duplicate] Training/notumor/Tr-no_738.jpg
+  [duplicate] Training/notumor/Tr-no_749.jpg
+  [duplicate] Training/notumor/Tr-no_753.jpg
+  [duplicate] Training/notumor/Tr-no_755.jpg
+  [duplicate] Training/notumor/Tr-no_764.jpg
+  [duplicate] Training/notumor/Tr-no_767.jpg
+  [duplicate] Training/notumor/Tr-no_778.jpg
+  [duplicate] Training/notumor/Tr-no_779.jpg
+  [duplicate] Training/notumor/Tr-no_781.jpg
+  [duplicate] Training/notumor/Tr-no_8.jpg
+  [duplicate] Training/notumor/Tr-no_81.jpg
+  [duplicate] Training/notumor/Tr-no_810.jpg
+  [duplicate] Training/notumor/Tr-no_817.jpg
+  [duplicate] Training/notumor/Tr-no_819.jpg
+  [duplicate] Training/notumor/Tr-no_825.jpg
+  [duplicate] Training/notumor/Tr-no_831.jpg
+  [duplicate] Training/notumor/Tr-no_839.jpg
+  [duplicate] Training/notumor/Tr-no_840.jpg
+  [duplicate] Training/notumor/Tr-no_843.jpg
+  [duplicate] Training/notumor/Tr-no_854.jpg
+  [duplicate] Training/notumor/Tr-no_863.jpg
+  [duplicate] Training/notumor/Tr-no_864.jpg
+  [duplicate] Training/notumor/Tr-no_866.jpg
+  [duplicate] Training/notumor/Tr-no_889.jpg
+  [duplicate] Training/notumor/Tr-no_906.jpg
+  [duplicate] Training/notumor/Tr-no_916.jpg
+  [duplicate] Training/notumor/Tr-no_918.jpg
+  [duplicate] Training/notumor/Tr-no_92.jpg
+  [duplicate] Training/notumor/Tr-no_920.jpg
+  [duplicate] Training/notumor/Tr-no_931.jpg
+  [duplicate] Training/notumor/Tr-no_935.jpg
+  [duplicate] Training/notumor/Tr-no_963.jpg
+  [duplicate] Training/notumor/Tr-no_967.jpg
+  [duplicate] Training/notumor/Tr-no_969.jpg
+  [duplicate] Training/notumor/Tr-no_98.jpg
+  [duplicate] Training/notumor/Tr-no_989.jpg
+  [duplicate] Training/notumor/Tr-no_990.jpg
+  [duplicate] Training/notumor/Tr-no_995.jpg
+  [duplicate] Training/pituitary/Tr-pi_1155.jpg
+  [duplicate] Training/pituitary/Tr-pi_1196.jpg
+  [duplicate] Training/pituitary/Tr-pi_1207.jpg
+  [duplicate] Training/pituitary/Tr-pi_1211.jpg
+  [duplicate] Training/pituitary/Tr-pi_1339.jpg
+  [duplicate] Training/pituitary/Tr-pi_1352.jpg
+  [duplicate] Training/pituitary/Tr-pi_160.jpg
+  [duplicate] Training/pituitary/Tr-pi_195.jpg
+  [duplicate] Training/pituitary/Tr-pi_261.jpg
+  [duplicate] Training/pituitary/Tr-pi_306.jpg
+  [duplicate] Training/pituitary/Tr-pi_320.jpg
+  [duplicate] Training/pituitary/Tr-pi_384.jpg
+  [duplicate] Training/pituitary/Tr-pi_397.jpg
+  [duplicate] Training/pituitary/Tr-pi_430.jpg
+  [duplicate] Training/pituitary/Tr-pi_461.jpg
+  [duplicate] Training/pituitary/Tr-pi_476.jpg
+  [duplicate] Training/pituitary/Tr-pi_504.jpg
+  [duplicate] Training/pituitary/Tr-pi_515.jpg
+  [duplicate] Training/pituitary/Tr-pi_528.jpg
+  [duplicate] Training/pituitary/Tr-pi_564.jpg
+  [duplicate] Training/pituitary/Tr-pi_634.jpg
+  [duplicate] Training/pituitary/Tr-pi_668.jpg
+  [duplicate] Training/pituitary/Tr-pi_698.jpg
+  [duplicate] Training/pituitary/Tr-pi_75.jpg
+  [duplicate] Training/pituitary/Tr-pi_759.jpg
+  [duplicate] Training/pituitary/Tr-pi_763.jpg
+  [duplicate] Training/pituitary/Tr-pi_77.jpg
+  [duplicate] Training/pituitary/Tr-pi_812.jpg
+  [duplicate] Training/pituitary/Tr-pi_857.jpg
+  [duplicate] Training/pituitary/Tr-pi_863.jpg
+  [duplicate] Training/pituitary/Tr-pi_878.jpg
+  [duplicate] Training/pituitary/Tr-pi_883.jpg
+  [duplicate] Training/pituitary/Tr-pi_928.jpg
+  [duplicate] Training/pituitary/Tr-pi_943.jpg
+  [duplicate] Training/pituitary/Tr-pi_962.jpg
+  [duplicate] Training/pituitary/Tr-pi_969.jpg
+  [duplicate] Training/pituitary/Tr-pi_984.jpg
+  [duplicate] Training/pituitary/Tr-pi_991.jpg
+  [duplicate] Testing/glioma/Te-gl_178.jpg
+  [duplicate] Testing/glioma/Te-gl_228.jpg
+  [duplicate] Testing/glioma/Te-gl_238.jpg
+  [duplicate] Testing/glioma/Te-gl_259.jpg
+  [duplicate] Testing/glioma/Te-gl_272.jpg
+  [duplicate] Testing/glioma/Te-gl_278.jpg
+  [duplicate] Testing/glioma/Te-gl_29.jpg
+  [duplicate] Testing/glioma/Te-gl_303.jpg
+  [duplicate] Testing/glioma/Te-gl_338.jpg
+  [duplicate] Testing/glioma/Te-gl_36.jpg
+  [duplicate] Testing/glioma/Te-gl_364.jpg
+  [duplicate] Testing/glioma/Te-gl_389.jpg
+  [duplicate] Testing/glioma/Te-gl_59.jpg
+  [duplicate] Testing/glioma/Te-gl_72.jpg
+  [duplicate] Testing/meningioma/Te-me_198.jpg
+  [duplicate] Testing/meningioma/Te-me_235.jpg
