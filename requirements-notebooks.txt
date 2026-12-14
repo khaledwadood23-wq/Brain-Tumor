@@ -1,0 +1,6 @@
+# Extra packages for running the training notebooks and brain_tumor.py.
+# The app itself needs only requirements.txt.
+-r requirements.txt
+matplotlib
+seaborn
+ipykernel
